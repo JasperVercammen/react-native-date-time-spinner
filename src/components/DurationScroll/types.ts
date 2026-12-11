@@ -25,6 +25,7 @@ export interface DurationScrollProps {
     padNumbersWithZero?: boolean;
     padWithNItems: number;
     pickerFeedback?: () => void | Promise<void>;
+    pickerFeedbackMode?: "scrollEnd" | "item";
     pickerGradientOverlayProps?: Partial<LinearGradientProps>;
     repeatNumbersNTimes?: number;
     repeatNumbersNTimesNotExplicitlySet: boolean;

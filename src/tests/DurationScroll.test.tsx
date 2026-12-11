@@ -1,6 +1,6 @@
 import React from "react";
 
-import { render } from "@testing-library/react-native";
+import { fireEvent, render } from "@testing-library/react-native";
 
 import type { generateStyles } from "../components/DateTimeSpinner/styles";
 import DurationScroll from "../components/DurationScroll";
@@ -193,6 +193,74 @@ describe("DurationScroll", () => {
             expect(
                 queryByTestId("width-sizer", { includeHiddenElements: true })
             ).toBeNull();
+        });
+    });
+    describe("pickerFeedback", () => {
+        const itemStyles = {
+            ...emptyStyles,
+            pickerItemContainer: { height: 50 },
+        } as ReturnType<typeof generateStyles>;
+
+        const scrollTo = (
+            flatList: ReturnType<ReturnType<typeof render>["getByTestId"]>,
+            y: number
+        ) =>
+            fireEvent.scroll(flatList, {
+                nativeEvent: {
+                    contentOffset: { y },
+                    contentSize: { height: 550, width: 100 },
+                    layoutMeasurement: { height: 50, width: 100 },
+                },
+            });
+
+        const renderScroll = (
+            pickerFeedback: jest.Mock,
+            pickerFeedbackMode?: "scrollEnd" | "item"
+        ) =>
+            render(
+                <DurationScroll
+                    disableInfiniteScroll
+                    interval={1}
+                    maximumValue={10}
+                    onDurationChange={onDurationChangeMock}
+                    padWithNItems={0}
+                    pickerFeedback={pickerFeedback}
+                    pickerFeedbackMode={pickerFeedbackMode}
+                    repeatNumbersNTimesNotExplicitlySet={true}
+                    styles={itemStyles}
+                />
+            ).getByTestId("duration-scroll-flatlist");
+
+        it("calls pickerFeedback on scroll end by default, not while scrolling", () => {
+            const pickerFeedback = jest.fn();
+            const flatList = renderScroll(pickerFeedback);
+
+            scrollTo(flatList, 0);
+            scrollTo(flatList, 100);
+            expect(pickerFeedback).not.toHaveBeenCalled();
+
+            fireEvent(flatList, "momentumScrollEnd", {
+                nativeEvent: { contentOffset: { y: 100 } },
+            });
+            expect(pickerFeedback).toHaveBeenCalledTimes(1);
+        });
+
+        it("calls pickerFeedback for each item passing the centre in item mode", () => {
+            const pickerFeedback = jest.fn();
+            const flatList = renderScroll(pickerFeedback, "item");
+
+            scrollTo(flatList, 0);
+            scrollTo(flatList, 20);
+            scrollTo(flatList, 30);
+            scrollTo(flatList, 60);
+            scrollTo(flatList, 110);
+            scrollTo(flatList, 150);
+            expect(pickerFeedback).toHaveBeenCalledTimes(3);
+
+            fireEvent(flatList, "momentumScrollEnd", {
+                nativeEvent: { contentOffset: { y: 150 } },
+            });
+            expect(pickerFeedback).toHaveBeenCalledTimes(3);
         });
     });
 });
