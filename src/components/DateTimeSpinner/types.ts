@@ -78,6 +78,7 @@ export type DateTimeSpinnerProps = {
     padWithNItems?: number;
     pickerContainerProps?: React.ComponentProps<typeof View>;
     pickerFeedback?: () => void | Promise<void>;
+    pickerFeedbackMode?: "scrollEnd" | "item";
     pickerGradientOverlayProps?: Partial<LinearGradientProps>;
     repeatNumbersNTimes?: number;
     stabilizeWidth?: boolean;

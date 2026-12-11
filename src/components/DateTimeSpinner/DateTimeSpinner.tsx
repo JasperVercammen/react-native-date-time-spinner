@@ -50,6 +50,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
             padWithNItems = 2,
             pickerContainerProps,
             pickerFeedback,
+            pickerFeedbackMode,
             pickerGradientOverlayProps,
             repeatNumbersNTimes = 3,
             stabilizeWidth = true,
@@ -1027,6 +1028,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
                                     padNumbersWithZero={false}
                                     padWithNItems={safePadWithNItems}
                                     pickerFeedback={pickerFeedback}
+                                    pickerFeedbackMode={pickerFeedbackMode}
                                     pickerGradientOverlayProps={
                                         pickerGradientOverlayProps
                                     }
@@ -1074,6 +1076,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
                                     padNumbersWithZero={false}
                                     padWithNItems={safePadWithNItems}
                                     pickerFeedback={pickerFeedback}
+                                    pickerFeedbackMode={pickerFeedbackMode}
                                     pickerGradientOverlayProps={
                                         pickerGradientOverlayProps
                                     }
@@ -1125,6 +1128,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
                             padNumbersWithZero={false}
                             padWithNItems={safePadWithNItems}
                             pickerFeedback={pickerFeedback}
+                            pickerFeedbackMode={pickerFeedbackMode}
                             pickerGradientOverlayProps={
                                 pickerGradientOverlayProps
                             }
@@ -1170,6 +1174,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
                             padNumbersWithZero={padDayWithZero}
                             padWithNItems={safePadWithNItems}
                             pickerFeedback={pickerFeedback}
+                            pickerFeedbackMode={pickerFeedbackMode}
                             pickerGradientOverlayProps={
                                 pickerGradientOverlayProps
                             }
@@ -1209,6 +1214,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
                             padNumbersWithZero={padMonthWithZero}
                             padWithNItems={safePadWithNItems}
                             pickerFeedback={pickerFeedback}
+                            pickerFeedbackMode={pickerFeedbackMode}
                             pickerGradientOverlayProps={
                                 pickerGradientOverlayProps
                             }
@@ -1249,6 +1255,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
                         padNumbersWithZero={false}
                         padWithNItems={safePadWithNItems}
                         pickerFeedback={pickerFeedback}
+                        pickerFeedbackMode={pickerFeedbackMode}
                         pickerGradientOverlayProps={pickerGradientOverlayProps}
                         repeatNumbersNTimes={repeatNumbersNTimes}
                         repeatNumbersNTimesNotExplicitlySet={
@@ -1286,6 +1293,7 @@ const DateTimeSpinner = forwardRef<DateTimeSpinnerRef, DateTimeSpinnerProps>(
             handleMinuteChange,
             safePadWithNItems,
             pickerFeedback,
+            pickerFeedbackMode,
             pickerGradientOverlayProps,
             repeatNumbersNTimes,
             props.repeatNumbersNTimes,

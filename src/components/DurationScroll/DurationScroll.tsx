@@ -52,6 +52,7 @@ const DurationScroll = forwardRef<DurationScrollRef, DurationScrollProps>(
             padNumbersWithZero = false,
             padWithNItems,
             pickerFeedback,
+            pickerFeedbackMode = "scrollEnd",
             pickerGradientOverlayProps,
             repeatNumbersNTimes = 1,
             repeatNumbersNTimesNotExplicitlySet,
@@ -267,7 +268,9 @@ const DurationScroll = forwardRef<DurationScrollRef, DurationScrollProps>(
                 latestDuration.current = newValues.duration;
 
                 onDurationChange(newValues.duration);
-                pickerFeedback?.();
+                if (pickerFeedbackMode === "scrollEnd") {
+                    pickerFeedback?.();
+                }
             },
             [
                 disableInfiniteScroll,
@@ -281,6 +284,40 @@ const DurationScroll = forwardRef<DurationScrollRef, DurationScrollProps>(
                 onDurationChange,
                 numbersForFlatList.length,
                 pickerFeedback,
+                pickerFeedbackMode,
+            ]
+        );
+
+        const lastFeedbackValueIndex = useRef<number | null>(null);
+
+        const onScroll = useCallback<
+            NonNullable<FlatListProps<string>["onScroll"]>
+        >(
+            (e) => {
+                if (pickerFeedbackMode !== "item" || !pickerFeedback) {
+                    return;
+                }
+                const index = Math.round(
+                    e.nativeEvent.contentOffset.y /
+                        styles.pickerItemContainer.height
+                );
+                // infinite mode recentres by whole cycles, which must not tick
+                const valueIndex =
+                    ((index % numberOfItems) + numberOfItems) % numberOfItems;
+                if (lastFeedbackValueIndex.current === null) {
+                    lastFeedbackValueIndex.current = valueIndex;
+                    return;
+                }
+                if (valueIndex !== lastFeedbackValueIndex.current) {
+                    lastFeedbackValueIndex.current = valueIndex;
+                    pickerFeedback();
+                }
+            },
+            [
+                numberOfItems,
+                pickerFeedback,
+                pickerFeedbackMode,
+                styles.pickerItemContainer.height,
             ]
         );
 
@@ -485,6 +522,7 @@ const DurationScroll = forwardRef<DurationScrollRef, DurationScrollProps>(
                         keyExtractor={keyExtractor}
                         nestedScrollEnabled
                         onMomentumScrollEnd={onMomentumScrollEnd}
+                        onScroll={onScroll}
                         renderItem={renderItem}
                         scrollEnabled={!isDisabled}
                         scrollEventThrottle={16}
@@ -525,6 +563,7 @@ const DurationScroll = forwardRef<DurationScrollRef, DurationScrollProps>(
             numberOfItemsToShow,
             numbersForFlatList,
             onMomentumScrollEnd,
+            onScroll,
             renderItem,
             safeInitialScrollIndex,
             setValue,
